@@ -1,16 +1,17 @@
 replicaCount: 1
 
 image:
-  repository: tharunidayara/bmi-calculator
-  pullPolicy: IfNotPresent
+  repository: bmi-calculator
+  pullPolicy: Never
   tag: "latest"
 
 service:
   type: ClusterIP
   port: 80
+  nodePort: ""
 
 ingress:
-  enabled: true
+  enabled: false
   className: traefik
   annotations:
     traefik.ingress.kubernetes.io/router.entrypoints: web
